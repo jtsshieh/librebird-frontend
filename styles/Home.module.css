@@ -1,0 +1,63 @@
+.contentWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.contentWrapper .heading {
+  font-family: Barlow;
+  font-size: 3.25rem;
+  margin-bottom: 1rem;
+  font-weight: bold;
+}
+
+.contentWrapper .heading .librebird {
+  color: #706ad1;
+}
+
+.contentWrapper .subtext {
+  color: rgb(226, 232, 240);
+  font-size: 1.25rem;
+  margin: 0 auto;
+  width: 40%;
+}
+
+.subtext .highlight {
+  background: rgba(104, 211, 145, 0.2) none repeat scroll 0% 0%;
+  border-radius: 5px;
+  color: rgb(154, 230, 180);
+  padding: 2px 0.25rem;
+}
+
+.buttons {
+  margin-top: 0.5rem;
+}
+
+.featureBox {
+  flex-grow: 1;
+  margin-top: 1rem;
+}
+
+.featureBox .paper {
+  padding: 1rem;
+}
+
+.featureBox .heading {
+  font-size: 1.25rem;
+  font-weight: 300;
+}
+
+.conclusion {
+  text-align: center;
+}
+
+.conclusion .heading {
+  font-weight: bold;
+  font-size: 1.5rem;
+  font-family: Barlow;
+}
+
+.conclusion .subheading {
+  font-size: 1.25rem;
+}
