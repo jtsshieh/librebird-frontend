@@ -38,9 +38,7 @@ export default function Home() {
 
         <div className={styles.contentWrapper}>
           <div className={styles.heading}>Introducing <span className={styles.librebird}>Librebird</span>,</div>
-          <div className={`${styles.subtext} ${helpers.paragraph}`}>
-            Librebird provides a fully-featured mail server and an administrative interface for <span className={styles.highlight}>efficiently</span> and <span className={styles.highlight}>reliably</span> managing inboxes, quotas, and domains.
-          </div>
+          <div className={`${styles.subtext} ${helpers.paragraph}`}>Librebird provides a fully-featured mail server and an administrative interface for <span className={styles.highlight}>efficiently</span> and <span className={styles.highlight}>reliably</span> managing inboxes, quotas, and domains.</div>
           <div className={styles.buttons}>
             <Link href="https://gitlab.com/rubellite/librebird/container">
               <Button variant="outlined">Get Started</Button>
@@ -66,9 +64,7 @@ export default function Home() {
                   <VpnKey className="icon" /> Private
                 </div>
 
-                <p className={helpers.paragraph}>
-                  Sleep soundly knowing that your data is encrypted with your individual, unique cryptographic keypairs.
-                </p>
+                <p className={helpers.paragraph}>Sleep soundly knowing that your data is encrypted with your individual, unique cryptographic keypairs.</p>
               </Paper>
             </Grid>
 
@@ -78,9 +74,7 @@ export default function Home() {
                   <Speed className="icon" /> Efficient
                 </div>
 
-                <p className={helpers.paragraph}>
-                  Librebird is optimised to use minimal resources and bandwidth while being fast and reliable.
-                </p>
+                <p className={helpers.paragraph}>Librebird is optimised to use minimal resources and bandwidth while being fast and reliable.</p>
               </Paper>
             </Grid>
 
@@ -100,9 +94,7 @@ export default function Home() {
                   <Gavel className="icon" /> Moderate
                 </div>
 
-                <p className={helpers.paragraph}>
-                  Reinforce guidelines and limits with granular control over accounts, mailboxes, and domains.
-                </p>
+                <p className={helpers.paragraph}>Reinforce guidelines and limits with granular control over accounts, mailboxes, and domains.</p>
               </Paper>
             </Grid>
 
