@@ -1,3 +1,3 @@
 {
-  "extends": ["@rubellite/eslint-config"]
+	"extends": ["@rubellite/eslint-config"]
 }

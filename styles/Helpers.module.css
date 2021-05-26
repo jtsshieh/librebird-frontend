@@ -1,7 +1,12 @@
 .centre {
-  text-align: center;
+	text-align: center;
 }
 
 .paragraph {
-  line-height: 1.5;
+	line-height: 1.5;
+}
+
+.icon {
+	position: relative;
+	top: 0.175em;
 }
