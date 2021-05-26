@@ -1,21 +1,20 @@
-import { Footer, Navbar } from '../components';
+import { Layout } from '../components';
 import styles from '../styles/Legal.module.css';
-import Head from 'next/head';
-import { Container } from '@material-ui/core';
 import Link from 'next/link';
 
 export default function Privacy() {
 	return (
-		<>
-			<Head>
-				<title>Privacy Policy</title>
-				<script src="https://kit.fontawesome.com/9e891762c5.js" crossOrigin="anonymous" />
-			</Head>
-
-			<Navbar />
-
-			<Container className={styles.body}>
-				<div className={styles.heading} id="introduction">Privacy Policy</div>
+		<Layout
+			title="Privacy Policy"
+			description="Your privacy and trust is important to us. Discover how we collect, process, and store your information and data, while respecting and upholding your privacy."
+			author="Hiroyuki <weeb_hiroyuki@outlook.com>"
+			keywords={['Librebird', 'open-source', 'e-mail', 'email', 'electronic mail', 'secure mail', 'private mail', 'email management', 'privacy', 'privacy policy']}
+			nav={true}
+			footer={true}
+			container={true}
+		>
+			<div className={styles.heading} id="introduction">Privacy Policy</div>
+			<div className={styles.body}>
 				<p>
 					Your privacy and trust is important to us. This Privacy Policy (hereafter referred to as "the Policy"), an extension of the <Link href="/terms">Terms of Service</Link>, describes and explains how we process, store, and use your data. We understand and acknowledge that you're trusting us with your information, so we don't at all intend to take it lightly.
 					Your sensitive information remains personal and private, which we will not disclose except when deemed necessary by law, or with your prior consent. We promise not to ever sell, rent, or market your information.<br />
@@ -60,20 +59,19 @@ export default function Privacy() {
 				<hr />
 
 				<div className={styles.subheading} id="data-erasure">Data Erasure</div>
-				<p>
+				<div>
 					As expressed in <Link href="https://www.gdpr.org/regulation/article-17.html">Article 17 of the General Data Protection Regulation</Link>, you have the right to erasure ("right to be forgotten"). At your request, we may remove and expunge your data from our systems on your behalf with undue delay. However, we may choose to deny your request at our discretion, as we see necessary, most often in accord with one of the listed circumstances or conditions below:
 					<ul>
 						<li><strong>Your account and its data are being withheld for investigation.</strong> If we plan to conduct an investigation on your account, to ensure your compliance with our Terms of Service, we may often reject your request to be forgotten.</li>
 						<li><strong>Your information was requested by legal authorities.</strong> If legal authorities request your account information and data, and we're either legally obligated or choose to provide it to assist with legal or federal investigation, we will not delete your data until the request is resolved.</li>
 						<li><strong>Your account is locked or frozen.</strong> Most likely, when your account is locked or frozen, we're in the process of investigating a report or abuse complaint we've received regarding your usage of the Service.</li>
 					</ul>
-				</p>
+				</div>
 				<p>
 					Your request to be forgotten may take up to 30 days to be fully processed. For security, functional, and integrity reasons, we will not delete your account's associated history, logs, personal identification number (PIN), and infractions. However, your emails, mailboxes, and domains will be fully erased from our systems.
 					Data erasure requests may be initiated either by you via the Site, or by an administrator.
 				</p>
-			</Container>
-			<Footer />
-		</>
+			</div>
+		</Layout>
 	);
 }
