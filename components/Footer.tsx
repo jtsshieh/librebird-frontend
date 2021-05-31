@@ -26,7 +26,7 @@ export default function Footer() {
 						<div className={styles.header}><FaListUl className={helperStyles.svgIcon} /> Resources</div>
 						<ul className={`${styles.list} ${helperStyles.paragraph}`}>
 							<Link href="https://gitlab.com/rubellite/librebird"><li><FaGitlab className={helperStyles.svgIcon} /> GitLab</li></Link>
-							<Link href="https://discord.gg/nHf2hEZ8FV"><li><FaDiscord className={helperStyles.svgIcon} /> Discord server</li></Link>
+							<Link href="https://discord.gg/nHf2hEZ8FV"><li><FaDiscord className={helperStyles.svgIcon} /> Discord</li></Link>
 							<Link href="/security"><li><FaLock className={helperStyles.svgIcon} /> Security</li></Link>
 						</ul>
 					</Grid>

@@ -5,7 +5,6 @@ export const theme = createMuiTheme({
 		type: 'dark',
 		primary: { main: '#55a7ff' },
 		secondary: { main: '#3f3d6b' },
-		success: { main: '#2eaa7a' },
 	},
 	typography: { fontFamily: 'Inter' },
 	overrides: {

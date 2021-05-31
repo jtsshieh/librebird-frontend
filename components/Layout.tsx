@@ -22,8 +22,8 @@ export default function Layout(props: LayoutProps) {
 		<>
 			<Head>
 				<title>{props.title}</title>
-				<meta name="og:site_name" content={props.title} />
-				<meta name="og:title" content="Librebird" />
+				<meta name="og:site_name" content="Librebird" />
+				<meta name="og:title" content={ props.title} />
 				<meta name="description" content={props.description} />
 				<meta name="og:description" content={props.description} />
 				<meta name="theme-color" content={props.theme || '#6e9cff'} />
