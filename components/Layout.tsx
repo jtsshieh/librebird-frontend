@@ -14,6 +14,7 @@ interface LayoutProps {
 	nav?: boolean;
 	footer?: boolean;
 	container?: boolean;
+	parent?: JSX.Element;
 }
 
 export default function Layout(props: LayoutProps) {
@@ -22,7 +23,7 @@ export default function Layout(props: LayoutProps) {
 			<Head>
 				<title>{props.title}</title>
 				<meta name="og:site_name" content={props.title} />
-				<meta name="og:title" content={props.title} />
+				<meta name="og:title" content="Librebird" />
 				<meta name="description" content={props.description} />
 				<meta name="og:description" content={props.description} />
 				<meta name="theme-color" content={props.theme || '#6e9cff'} />
@@ -31,7 +32,6 @@ export default function Layout(props: LayoutProps) {
 				<meta name="author" content={props.author} />
 				<meta name="keywords" content={props.keywords.join(', ')} />
 				{props.image && <meta name="og:image" content={props.image} />}
-				<script src="https://kit.fontawesome.com/9e891762c5.js" crossOrigin="anonymous" />
 			</Head>
 
 			{props.nav && <Navbar />}

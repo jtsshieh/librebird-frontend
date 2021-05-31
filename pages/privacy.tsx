@@ -1,8 +1,10 @@
 import { Layout } from '../components';
-import styles from '../styles/Legal.module.css';
+import { useLegalStyles } from '../src/styles/legal.styles';
 import Link from 'next/link';
 
 export default function Privacy() {
+	const styles = useLegalStyles();
+
 	return (
 		<Layout
 			title="Privacy Policy"
