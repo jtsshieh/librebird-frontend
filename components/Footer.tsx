@@ -17,7 +17,7 @@ export default function Footer() {
 						<p className={helperStyles.paragraph}>Join us in building a <strong>foundation</strong> that <strong>protects privacy</strong>, starting with email. We're committed to actively developing and widely distributing open-source private, reliable and productive tools to enhance and engage communication systems.</p>
 					</Grid>
 
-					<Grid item xs={12} sm={4}>
+					<Grid item xs={12}>
 						<div className={styles.header}><FaInfoCircle className={helperStyles.svgIcon} /> About</div>
 						<p className={helperStyles.paragraph}>Team Rubellite is a non-profit organisation centred on building, maintaining, and operating decentralised open-source software and products for communities and users around the globe.</p>
 					</Grid>
