@@ -20,7 +20,7 @@ export default function Dashboard() {
 			description="Manage and overview your account, domains, mailboxes using the dashboard."
 			author="Hiroyuki <weeb_hiroyuki@outlook.com>"
 			keywords={['Librebird', 'open-source', 'e-mail', 'email', 'electronic mail', 'secure mail', 'private mail', 'email management']}
-			nav={true}
+			nav
 		>
 			{!self.data && <div css={helperStyles.centre}><CircularProgress size={100} /></div>}
 		</Layout>

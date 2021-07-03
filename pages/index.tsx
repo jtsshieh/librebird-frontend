@@ -7,7 +7,6 @@ import { IoMdSpeedometer } from 'react-icons/io';
 import { homeStyles } from '../src/styles/home.styles';
 import { helperStyles } from '../src/styles/helper.styles';
 import { createGridStyles } from '../src/styles/grid.styles';
-import { Component } from 'react';
 const gridStyles = createGridStyles(3);
 
 export default function Home() {
