@@ -46,13 +46,13 @@ function ContentWrapper() {
 }
 
 function FeatureBox() {
-	interface FeatureBoxItemProps {
+	interface ItemProps {
 		icon: (props: unknown) => JSX.Element;
 		heading: string;
 		children: string;
 	}
 
-	function Item({ icon, heading, children }: FeatureBoxItemProps) {
+	function Item({ icon, heading, children }: ItemProps) {
 		const IconElement = icon;
 		return <Paper css={[gridStyles.item, homeStyles.featureBox.paper]}>
 			<div css={homeStyles.featureBox.heading}>
