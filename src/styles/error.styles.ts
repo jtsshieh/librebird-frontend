@@ -1,9 +1,9 @@
-import { makeStyles } from '@material-ui/core';
+import { css } from '@emotion/react';
 
-export const useErrorStyles = makeStyles({
-	lost: {
+export const errorStyles = {
+	lost: css({
 		width: '100%',
 		height: '375px',
-	},
-	text: { fontSize: '1.25rem' },
-});
+	}),
+	text: css({ fontSize: '1.25rem' }),
+};

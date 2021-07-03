@@ -3,7 +3,6 @@ import { ThemeProvider } from '@material-ui/styles';
 import { CookiesProvider } from 'react-cookie';
 import '../src/styles/globals.css';
 import { CssBaseline, StylesProvider } from '@material-ui/core';
-import { jss } from '../src/styles/jss';
 import { useEffect } from 'react';
 
 export default function App({ Component, pageProps }) {
@@ -14,12 +13,12 @@ export default function App({ Component, pageProps }) {
 
 	return (
 		<CookiesProvider>
-			<StylesProvider jss={jss}>
-				<ThemeProvider theme={theme}>
+			<ThemeProvider theme={theme}>
+				<StylesProvider injectFirst>
 					<CssBaseline />
 					<Component {...pageProps} />
-				</ThemeProvider>
-			</StylesProvider>
+				</StylesProvider>
+			</ThemeProvider>
 		</CookiesProvider>
 	);
 }

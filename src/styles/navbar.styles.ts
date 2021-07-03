@@ -1,13 +1,10 @@
-import { makeStyles } from '@material-ui/core/styles';
+import { css } from '@emotion/react';
 
-export const useNavbarStyles = makeStyles({
-	root: { margin: '-1rem -1rem 1rem' },
-	bannerBox: {
-		'textAlign': 'center',
-		'& $banner': {
-			height: '60px',
-			width: '200px',
-		},
-	},
-	banner: {},
-});
+export const navbarStyles = {
+	root: css({ margin: '-1rem -1rem 1rem' }),
+	bannerBox: css({ textAlign: 'center' }),
+	banner: css({
+		height: '60px',
+		width: '200px',
+	}),
+};

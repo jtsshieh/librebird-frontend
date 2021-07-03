@@ -8,7 +8,7 @@ import { useEffect, useState } from 'react';
 import { green } from '@material-ui/core/colors';
 import Link from 'next/link';
 import { useFormStyles } from '../src/styles/form.styles';
-import { useHelperStyles } from '../src/styles/helper.styles';
+import { helperStyles } from '../src/styles/helper.styles';
 
 export default function Onboarding() {
 	const onboarding = useSWR<Partial<DiscordAccount>>('/api/auth/onboarding', fetcher);
@@ -22,8 +22,6 @@ export default function Onboarding() {
 	const [agreed, setAgreed] = useState(false);
 
 	const formStyles = useFormStyles();
-	const helperStyles = useHelperStyles();
-
 	return (
 		<Layout
 			title="Dashboard"
@@ -32,7 +30,7 @@ export default function Onboarding() {
 			keywords={['Librebird', 'open-source', 'e-mail', 'email', 'electronic mail', 'secure mail', 'private mail', 'email management']}
 		>
 			{!onboarding.data && !onboarding.error
-				? <div className={helperStyles.centre}><CircularProgress size={100} /></div>
+				? <div css={helperStyles.centre}><CircularProgress size={100} /></div>
 				: <Dialog open>
 					<DialogTitle>Onboarding</DialogTitle>
 					<DialogContent>

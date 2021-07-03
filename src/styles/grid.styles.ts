@@ -1,18 +1,13 @@
-import { makeStyles } from '@material-ui/core';
+import { css } from '@emotion/react';
 
-const resolveColumns = (columns: number) => {
-	const value: '1fr'[] = [];
-	for (let i = 0; i < columns; i++) value.push('1fr');
-	return value.join(' ');
-};
-
-export const useGridStyles = (columns: number) => {
-	return makeStyles({
-		container: {
+export const createGridStyles = (columns: number) => {
+	return {
+		container: css({
 			display: 'grid',
-			gridTemplateColumns: resolveColumns(columns),
+			gridTemplateColumns: new Array(columns).fill('1fr').join(' '),
+			gridAutoRows: 'auto',
 			gap: '0.5rem',
-		},
-		item: {},
-	})();
+		}),
+		item: css({ height: '100%' }),
+	};
 };
