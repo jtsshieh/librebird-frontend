@@ -1,6 +1,5 @@
 import { css } from '@emotion/react';
 
-
 export const homeStyles = {
 	contentWrapper: {
 		container: css({
@@ -33,7 +32,6 @@ export const homeStyles = {
 		}),
 	},
 	buttons: css({ marginTop: '0.5rem' }),
-	paper: css({ padding: '1rem' }),
 
 	featureBox: {
 		container: css({
@@ -44,9 +42,9 @@ export const homeStyles = {
 			fontSize: '1.25rem',
 			fontWeight: 300,
 		}),
+		paper: css({ padding: '1rem' }),
 	},
 	conclusion: {
-		container: css({ textAlign: 'center' }),
 		heading: css({
 			fontWeight: 'bold',
 			fontSize: '1.5rem',
