@@ -9,17 +9,17 @@ export default function Footer() {
 		<footer css={footerStyles.footer}>
 			<div css={footerStyles.section}>
 				<Grid container css={footerStyles.horizontalList} spacing={3}>
-					<Grid item xs={12} sm={5}>
+					<Grid item sm={12} md={5}>
 						<div css={footerStyles.header}><FaSpaceShuttle css={helperStyles.svgIcon} /> Mission</div>
 						<p css={helperStyles.paragraph}>Join us in building a <strong>foundation</strong> that <strong>protects privacy</strong>, starting with email. We're committed to actively developing and widely distributing open-source private, reliable and productive tools to enhance and engage communication systems.</p>
 					</Grid>
 
-					<Grid item xs={12} sm={4}>
+					<Grid item sm={12} md={4}>
 						<div css={footerStyles.header}><FaInfoCircle css={helperStyles.svgIcon} /> About</div>
 						<p css={helperStyles.paragraph}>Team Rubellite is a non-profit organisation centred on building, maintaining, and operating decentralised open-source software and products for communities and users around the globe.</p>
 					</Grid>
 
-					<Grid item xs={12} sm={3}>
+					<Grid item sm={12} md={3}>
 						<div css={footerStyles.header}><FaListUl css={helperStyles.svgIcon} /> Resources</div>
 						<ul css={[footerStyles.list, helperStyles.paragraph]}>
 							<Link href="https://gitlab.com/rubellite/librebird"><li><FaGitlab css={helperStyles.svgIcon} /> GitLab</li></Link>
