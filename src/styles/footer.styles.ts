@@ -32,5 +32,4 @@ export const footerStyles = {
 			},
 		},
 	}),
-	horizontalList: css({ width: '100%' }),
 };

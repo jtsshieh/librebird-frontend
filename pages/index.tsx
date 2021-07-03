@@ -46,52 +46,52 @@ function ContentWrapper() {
 }
 
 function FeatureBox() {
+	interface FeatureBoxItemProps {
+		icon: (props: unknown) => JSX.Element;
+		heading: string;
+		children: string;
+	}
+
+	function Item({ icon, heading, children }: FeatureBoxItemProps) {
+		const IconElement = icon;
+		return <Paper css={[gridStyles.item, homeStyles.featureBox.paper]}>
+			<div css={homeStyles.featureBox.heading}>
+				<IconElement css={helperStyles.icon} /> {heading}
+			</div>
+
+			<p css={helperStyles.paragraph}>{children}</p>
+		</Paper>;
+	}
+
 	return <div css={homeStyles.featureBox.container}>
 		<div css={gridStyles.container}>
-			<FeatureBoxItem icon={FaLock} heading="Secure">
+			<Item icon={FaLock} heading="Secure">
 				Your information and data is always secure, during transit, and when at rest.
-			</FeatureBoxItem>
+			</Item>
 
-			<FeatureBoxItem icon={FaKey} heading="Private">
+			<Item icon={FaKey} heading="Private">
 				Sleep soundly knowing that your data is encrypted with your individual, unique cryptographic keypairs.
-			</FeatureBoxItem>
+			</Item>
 
-			<FeatureBoxItem icon={IoMdSpeedometer} heading="Efficient">
-				Librebird is optimised to use minimal resources and bandwidth while being fast and reliable.
-			</FeatureBoxItem>
+			<Item icon={IoMdSpeedometer} heading="Efficient">
+				Librebird is optimized to use minimal resources and bandwidth while being fast and reliable.
+			</Item>
 
-			<FeatureBoxItem icon={FaFolderOpen} heading="Audit">
+			<Item icon={FaFolderOpen} heading="Audit">
 				Keep track of important events that occur with detailed logging and alerts.
-			</FeatureBoxItem>
+			</Item>
 
-			<FeatureBoxItem icon={FaGavel} heading="Moderate">
+			<Item icon={FaGavel} heading="Moderate">
 				Reinforce guidelines and limits with granular control over accounts, mailboxes, and domains.
-			</FeatureBoxItem>
+			</Item>
 
-			<FeatureBoxItem icon={MdSettings} heading="Configure">
-				Customise and configure to your own preference. The sky is the limit.
-			</FeatureBoxItem>
-
+			<Item icon={MdSettings} heading="Configure">
+				Customize and configure to your own preference. The sky is the limit.
+			</Item>
 		</div>
 	</div>;
 }
 
-interface FeatureBoxItemProps {
-	icon: (props: unknown) => JSX.Element;
-	heading: string;
-	children: string;
-}
-
-function FeatureBoxItem({ icon, heading, children }: FeatureBoxItemProps) {
-	const IconElement = icon;
-	return <Paper css={[gridStyles.item, homeStyles.featureBox.paper]}>
-		<div css={homeStyles.featureBox.heading}>
-			<IconElement css={helperStyles.icon} /> {heading}
-		</div>
-
-		<p css={helperStyles.paragraph}>{children}</p>
-	</Paper>;
-}
 
 function Conclusion() {
 	return 	<div css={[helperStyles.centre, helperStyles.paragraph]}>

@@ -27,7 +27,6 @@ export const homeStyles = {
 			'fontSize': '1.25rem',
 			'margin': '0 auto',
 			'width': '45%',
-
 			'@media screen and (max-width: 560px)': { width: '90%' },
 		}),
 	},
