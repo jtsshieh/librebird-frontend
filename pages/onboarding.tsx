@@ -7,7 +7,6 @@ import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import { green } from '@material-ui/core/colors';
 import Link from 'next/link';
-import { useFormStyles } from '../src/styles/form.styles';
 import { helperStyles } from '../src/styles/helper.styles';
 
 export default function Onboarding() {
@@ -21,7 +20,6 @@ export default function Onboarding() {
 	const [username, setUsername] = useState<string>();
 	const [agreed, setAgreed] = useState(false);
 
-	const formStyles = useFormStyles();
 	return (
 		<Layout
 			title="Dashboard"
@@ -38,7 +36,7 @@ export default function Onboarding() {
 							Hey, <strong>{onboarding.data.username}#{onboarding.data.discriminator}</strong>! Please fill out the requested information below to get started.
 						</DialogContentText>
 
-						<FormControl className={formStyles.root}>
+						<FormControl>
 							<TextField
 								autoFocus
 								label="Username"

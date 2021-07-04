@@ -3,7 +3,7 @@ import { createMuiTheme } from '@material-ui/core/styles';
 export const theme = createMuiTheme({
 	palette: {
 		type: 'dark',
-		primary: { main: '#55a7ff' },
+		primary: { main: '#7672df' },
 		secondary: { main: '#3f3d6b' },
 	},
 	typography: { fontFamily: 'Inter' },

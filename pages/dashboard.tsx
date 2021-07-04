@@ -11,7 +11,7 @@ export default function Dashboard() {
 
 	if (self.error) {
 		const router = useRouter();
-		router.push('/api/auth/login');
+		router.push('/api/auth');
 	}
 
 	return (
