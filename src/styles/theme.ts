@@ -6,7 +6,11 @@ export const theme = createMuiTheme({
 		primary: { main: '#7672df' },
 		secondary: { main: '#3f3d6b' },
 	},
-	typography: { fontFamily: 'Inter' },
+	typography: {
+		fontFamily: 'Inter',
+		h1: { fontFamily: 'Barlow', fontSize: '3.5rem', fontWeight: 600 },
+		h2: { fontFamily: 'Barlow', fontSize: '2rem', fontWeight: 400 },
+	},
 	overrides: {
 		MuiCssBaseline: {
 			'@global': {
@@ -14,9 +18,9 @@ export const theme = createMuiTheme({
 					fontFamily: 'Inter',
 					backgroundColor: '#2c2c2c',
 					color: '#ffffff',
-					margin: '1rem',
 					fontSize: '12pt',
 					lineHeight: 1.5,
+					minHeight: '100vh',
 				},
 				hr: {
 					margin: '1rem 0',

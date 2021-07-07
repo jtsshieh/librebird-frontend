@@ -5,8 +5,8 @@ export const footerStyles = {
 		backgroundColor: '#131416',
 		textAlign: 'center',
 		fontSize: '12pt',
-		margin: '1rem -1rem -1rem',
 		paddingTop: '1rem',
+		marginTop: '1rem',
 	}),
 	header: css({
 		textTransform: 'uppercase',
