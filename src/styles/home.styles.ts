@@ -7,14 +7,8 @@ export const homeStyles = {
 			flexDirection: 'column',
 			alignItems: 'center',
 			textAlign: 'center',
+			gap: '1rem',
 		}),
-		heading: css({
-			fontFamily: 'Barlow',
-			fontSize: '3.25rem',
-			marginBottom: '1rem',
-			fontWeight: 'bold',
-		}),
-		subheading: css({ fontSize: '1.25rem' }),
 		librebird: css({ color: '#706ad1' }),
 		highlight: css({
 			background: 'rgba(104, 211, 145, 0.2) none repeat scroll 0% 0%',
@@ -23,25 +17,19 @@ export const homeStyles = {
 			padding: '2px 0.25rem',
 		}),
 		subtext: css({
-			'color': 'rgb(226, 232, 240)',
-			'fontSize': '1.25rem',
-			'margin': '0 auto',
 			'width': '45%',
 			'@media screen and (max-width: 560px)': { width: '90%' },
 		}),
 	},
-	buttons: css({ marginTop: '0.5rem' }),
 
 	featureBox: {
-		container: css({
-			flexGrow: 1,
-			marginTop: '1rem',
+		container: css({ marginTop: '1rem' }),
+		card: css({
+			padding: '1rem',
+			display: 'flex',
+			flexDirection: 'column',
+			gap: '1rem',
 		}),
-		heading: css({
-			fontSize: '1.25rem',
-			fontWeight: 300,
-		}),
-		paper: css({ padding: '1rem' }),
 	},
 	conclusion: {
 		heading: css({

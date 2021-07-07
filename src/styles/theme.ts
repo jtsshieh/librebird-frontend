@@ -1,4 +1,5 @@
 import { createMuiTheme } from '@material-ui/core/styles';
+import { grey } from '@material-ui/core/colors';
 
 export const theme = createMuiTheme({
 	palette: {
@@ -10,6 +11,10 @@ export const theme = createMuiTheme({
 		fontFamily: 'Inter',
 		h1: { fontFamily: 'Barlow', fontSize: '3.5rem', fontWeight: 600 },
 		h2: { fontFamily: 'Barlow', fontSize: '2rem', fontWeight: 400 },
+		h3: { fontFamily: 'Barlow', fontSize: '1.5rem', fontWeight: 600 },
+		h4: { fontFamily: 'Inter', fontSize: '1.25rem', fontWeight: 300 },
+		subtitle1: { fontFamily: 'Inter', fontSize: '1.25rem', color: grey[300], lineHeight: 1.5 },
+		body1: { fontFamily: 'Inter' },
 	},
 	overrides: {
 		MuiCssBaseline: {

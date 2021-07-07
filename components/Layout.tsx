@@ -2,6 +2,7 @@ import { Container } from '@material-ui/core';
 import Head from 'next/head';
 import { ReactNode } from 'react';
 import { Footer, Navbar } from '.';
+import { layoutStyles } from '../src/styles/layout.styles';
 
 interface LayoutProps {
 	title: string;
@@ -19,11 +20,11 @@ interface LayoutProps {
 
 export default function Layout(props: LayoutProps) {
 	return (
-		<>
+		<div css={props.footer && layoutStyles.layout}>
 			<Head>
 				<title>{props.title}</title>
 				<meta name="og:site_name" content="Librebird" />
-				<meta name="og:title" content={ props.title} />
+				<meta name="og:title" content={props.title} />
 				<meta name="description" content={props.description} />
 				<meta name="og:description" content={props.description} />
 				<meta name="theme-color" content={props.theme || '#6e9cff'} />
@@ -41,6 +42,6 @@ export default function Layout(props: LayoutProps) {
 			{props.nav && <Navbar />}
 			{props.container ? <Container>{props.children}</Container> : props.children}
 			{props.footer && <Footer />}
-		</>
+		</div>
 	);
 }

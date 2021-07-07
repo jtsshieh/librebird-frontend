@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import { Layout } from '../components';
-import { Button, Container, Paper } from '@material-ui/core';
+import { Button, Container, Paper, Typography } from '@material-ui/core';
 import { FaFolderOpen, FaGavel, FaLock, FaKey } from 'react-icons/fa';
 import { MdSettings } from 'react-icons/md';
 import { IoMdSpeedometer } from 'react-icons/io';
 import { homeStyles } from '../src/styles/home.styles';
 import { helperStyles } from '../src/styles/helper.styles';
 import { createGridStyles } from '../src/styles/grid.styles';
+import { useCallback } from 'react';
 const gridStyles = createGridStyles(3);
 
 export default function Home() {
@@ -19,25 +20,27 @@ export default function Home() {
 			nav
 			footer
 		>
-			<Container>
-				<ContentWrapper />
-				<FeatureBox />
-			</Container>
-			<hr />
-			<Conclusion />
+			<div css={helperStyles.fullHeight}>
+				<Container>
+					<ContentWrapper />
+					<FeatureBox />
+				</Container>
+				<hr />
+				<Conclusion />
+			</div>
 		</Layout>
 	);
 }
 
 function ContentWrapper() {
-	return 	<div css={homeStyles.contentWrapper.container}>
-		<div css={homeStyles.contentWrapper.heading}>
+	return <div css={homeStyles.contentWrapper.container}>
+		<Typography variant="h1">
 			Introducing <span css={homeStyles.contentWrapper.librebird}>Librebird</span>,
-		</div>
-		<div css={[homeStyles.contentWrapper.subtext, helperStyles.paragraph]}>
+		</Typography>
+		<Typography variant="subtitle1" css={homeStyles.contentWrapper.subtext}>
 			Librebird provides a fully-featured mail server and an administrative interface for <span css={homeStyles.contentWrapper.highlight}>efficiently</span> and <span css={homeStyles.contentWrapper.highlight}>reliably</span> managing inboxes, quotas, and domains.
-		</div>
-		<div css={homeStyles.buttons}>
+		</Typography>
+		<div>
 			<Link href="https://gitlab.com/rubellite/librebird/container">
 				<Button variant="outlined">Get Started</Button>
 			</Link>
@@ -52,16 +55,16 @@ function FeatureBox() {
 		children: string;
 	}
 
-	function Item({ icon, heading, children }: ItemProps) {
+	const Item = useCallback(function ({ icon, heading, children }: ItemProps) {
 		const IconElement = icon;
-		return <Paper css={[gridStyles.item, homeStyles.featureBox.paper]}>
-			<div css={homeStyles.featureBox.heading}>
+		return <Paper css={[gridStyles.item, homeStyles.featureBox.card]}>
+			<Typography variant="h4">
 				<IconElement css={helperStyles.icon} /> {heading}
-			</div>
+			</Typography>
 
-			<p css={helperStyles.paragraph}>{children}</p>
+			<Typography variant="body1">{children}</Typography>
 		</Paper>;
-	}
+	}, []);
 
 	return <div css={homeStyles.featureBox.container}>
 		<div css={gridStyles.container}>
@@ -94,8 +97,8 @@ function FeatureBox() {
 
 
 function Conclusion() {
-	return 	<div css={[helperStyles.centre, helperStyles.paragraph]}>
-		<div css={homeStyles.conclusion.heading}>Unify and streamline your communications architecture.</div>
-		<div css={homeStyles.conclusion.subheading}>Integrate your systems and backends with Librebird via a reliable and useful HTTP API.</div>
+	return <div css={[helperStyles.centre]}>
+		<Typography variant="h3">Unify and streamline your communications architecture.</Typography>
+		<Typography variant="h4">Integrate your systems and backends with Librebird via a reliable and useful HTTP API.</Typography>
 	</div>;
 }

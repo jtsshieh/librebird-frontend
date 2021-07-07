@@ -13,7 +13,7 @@ export default function NotFound() {
 			nav
 			footer
 		>
-			<div css={helperStyles.centre}>
+			<div css={[helperStyles.centre, helperStyles.fullHeight]}>
 				<h1>Adrift in wonderland.</h1>
 				<p css={errorStyles.text}>Uh oh, are you lost? The page you're looking for was not found. Let's return <Link href="/">home</Link> for now.</p>
 				<img src="/svg/lost.svg" css={errorStyles.lost} />
