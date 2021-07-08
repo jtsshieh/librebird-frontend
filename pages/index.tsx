@@ -6,9 +6,7 @@ import { MdSettings } from 'react-icons/md';
 import { IoMdSpeedometer } from 'react-icons/io';
 import { homeStyles } from '../src/styles/home.styles';
 import { helperStyles } from '../src/styles/helper.styles';
-import { createGridStyles } from '../src/styles/grid.styles';
 import { useCallback } from 'react';
-const gridStyles = createGridStyles(3);
 
 export default function Home() {
 	return (
@@ -57,7 +55,7 @@ function FeatureBox() {
 
 	const Item = useCallback(function ({ icon, heading, children }: ItemProps) {
 		const IconElement = icon;
-		return <Paper css={[gridStyles.item, homeStyles.featureBox.card]}>
+		return <Paper css={homeStyles.featureBox.card}>
 			<Typography variant="h4">
 				<IconElement css={helperStyles.icon} /> {heading}
 			</Typography>
@@ -67,31 +65,29 @@ function FeatureBox() {
 	}, []);
 
 	return <div css={homeStyles.featureBox.container}>
-		<div css={gridStyles.container}>
-			<Item icon={FaLock} heading="Secure">
-				Your information and data is always secure, during transit, and when at rest.
-			</Item>
+		<Item icon={FaLock} heading="Secure">
+			Your information and data is always secure, during transit, and when at rest.
+		</Item>
 
-			<Item icon={FaKey} heading="Private">
-				Sleep soundly knowing that your data is encrypted with your individual, unique cryptographic keypairs.
-			</Item>
+		<Item icon={FaKey} heading="Private">
+			Sleep soundly knowing that your data is encrypted with your individual, unique cryptographic keypairs.
+		</Item>
 
-			<Item icon={IoMdSpeedometer} heading="Efficient">
-				Librebird is optimized to use minimal resources and bandwidth while being fast and reliable.
-			</Item>
+		<Item icon={IoMdSpeedometer} heading="Efficient">
+			Librebird is optimized to use minimal resources and bandwidth while being fast and reliable.
+		</Item>
 
-			<Item icon={FaFolderOpen} heading="Audit">
-				Keep track of important events that occur with detailed logging and alerts.
-			</Item>
+		<Item icon={FaFolderOpen} heading="Audit">
+			Keep track of important events that occur with detailed logging and alerts.
+		</Item>
 
-			<Item icon={FaGavel} heading="Moderate">
-				Reinforce guidelines and limits with granular control over accounts, mailboxes, and domains.
-			</Item>
+		<Item icon={FaGavel} heading="Moderate">
+			Reinforce guidelines and limits with granular control over accounts, mailboxes, and domains.
+		</Item>
 
-			<Item icon={MdSettings} heading="Configure">
-				Customize and configure to your own preference. The sky is the limit.
-			</Item>
-		</div>
+		<Item icon={MdSettings} heading="Configure">
+			Customize and configure to your own preference. The sky is the limit.
+		</Item>
 	</div>;
 }
 
