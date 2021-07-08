@@ -2,6 +2,7 @@ import { createMuiTheme } from '@material-ui/core/styles';
 import { grey } from '@material-ui/core/colors';
 
 export const theme = createMuiTheme({
+	shape: { borderRadius: 7.5 },
 	palette: {
 		type: 'dark',
 		primary: { main: '#7672df' },
@@ -19,7 +20,7 @@ export const theme = createMuiTheme({
 	overrides: {
 		MuiCssBaseline: {
 			'@global': {
-				body: {
+				'body': {
 					fontFamily: 'Inter',
 					backgroundColor: '#2c2c2c',
 					color: '#ffffff',
@@ -27,12 +28,12 @@ export const theme = createMuiTheme({
 					lineHeight: 1.5,
 					minHeight: '100vh',
 				},
-				hr: {
+				'hr': {
 					margin: '1rem 0',
 					border: 'none',
 					borderTop: '1px solid',
 				},
-				a: {
+				'a': {
 					'color': '#acacac',
 					'textDecoration': 'none',
 					'&:hover': {
@@ -41,6 +42,9 @@ export const theme = createMuiTheme({
 						textDecoration: 'none',
 					},
 				},
+				'::-webkit-scrollbar-track': { background: '#303030' },
+				'::-webkit-scrollbar-thumb': { background: '#6b6b6b', borderRadius: 7.5 },
+				'::-webkit-scrollbar-thumb:hover': { background: '#959595' },
 			},
 		},
 	},
