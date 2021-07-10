@@ -1,4 +1,3 @@
-import { Container } from '@material-ui/core';
 import Head from 'next/head';
 import { ReactNode } from 'react';
 import { Footer, Navbar } from '.';
