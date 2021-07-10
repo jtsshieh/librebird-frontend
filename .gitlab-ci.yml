@@ -1,7 +1,6 @@
-image: node:14
+image: node:lts
 
 cache:
-  key: $CI_COMMIT_REF_SLUG
   paths:
     - .npm/
     - .next/cache/
@@ -12,7 +11,6 @@ before_script:
 stages:
   - lint
   - build
-  - deploy
 
 lint:
   stage: lint
