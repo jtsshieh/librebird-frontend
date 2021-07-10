@@ -29,7 +29,7 @@
 		"@rubellite/eslint-config": "gitlab:rubellite/engineering/eslint-configuration",
 		"@types/node": "^14.14.37",
 		"@types/react": "^17.0.13",
-		"@types/react-dom": "^17.0.8",
+		"@types/react-dom": "^17.0.9",
 		"@typescript-eslint/eslint-plugin": "^4.28.2",
 		"@typescript-eslint/parser": "^4.28.2",
 		"eslint": "^7.30.0",
