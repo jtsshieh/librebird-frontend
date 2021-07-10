@@ -5,6 +5,8 @@ import { CssBaseline, StylesProvider } from '@material-ui/core';
 import { Global } from '@emotion/react';
 import { formStyles } from '../src/styles/form.styles';
 import { useEffect } from 'react';
+import { SWRConfig } from 'swr';
+import { api } from '../src/api';
 
 export default function App({ Component, pageProps }) {
 	useEffect(() => {
@@ -16,9 +18,11 @@ export default function App({ Component, pageProps }) {
 		<CookiesProvider>
 			<ThemeProvider theme={theme}>
 				<StylesProvider injectFirst>
-					<CssBaseline />
-					<Global styles={formStyles} />
-					<Component {...pageProps} />
+					<SWRConfig value={{ fetcher: async (url) => (await api.get(url)).body }}>
+						<CssBaseline />
+						<Global styles={formStyles} />
+						<Component {...pageProps} />
+					</SWRConfig>
 				</StylesProvider>
 			</ThemeProvider>
 		</CookiesProvider>

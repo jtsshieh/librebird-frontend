@@ -7,39 +7,45 @@ export class FetchError extends Error {
 interface FetchOptions {
 	body?: Record<string, unknown>;
 	cookies?: string;
+	authorize?: boolean;
 }
 
 export const api = {
 	baseUrl: process.env.NEXT_PUBLIC_API_URL,
 
 	url(url: string, forceFull?: boolean) {
-		return `${typeof window === 'undefined' || forceFull ? api.baseUrl : ''}/${url}`;
+		return `${typeof window === 'undefined' || forceFull ? api.baseUrl : '/api'}/${url}`;
 	},
 
 	async fetch(method: string, url: string, options?: FetchOptions) {
-		const result = await fetch(api.url(url), {
+		const headers = { 'content-type': 'application/json' };
+		if (options.cookies) Object.assign(headers, { cookie: options.cookies });
+		if (options.authorize) Object.assign(headers, { authorization: localStorage.getItem('authorization') });
+
+		const response = await fetch(api.url(url), {
 			method,
 			body: JSON.stringify(options?.body),
 			credentials: 'include',
-			headers: {
-				'cookie': options?.cookies ?? '',
-				'content-type': 'application/json',
-			},
+			headers,
 		});
 
-		if (!result.ok) {
-			const error = await result.json();
-			throw new FetchError(error.message, result.status, error);
+		if (!response.ok) {
+			const error = await response.json();
+			throw new FetchError(error.message, response.status, error);
 		}
 
-		try {
-			return await result.json();
-		} catch {
-			return {};
-		}
+		const body = response.headers.get('content-type')?.includes('application/json')
+			? await response.json()
+			: await response.text();
+
+		return {
+			body,
+			headers: response.headers,
+			status: response.status,
+		};
 	},
 
-	get(url: string, options?: FetchOptions) {
+	get(url: string, options?: Omit<FetchOptions, 'body'>) {
 		return api.fetch('GET', url, options);
 	},
 

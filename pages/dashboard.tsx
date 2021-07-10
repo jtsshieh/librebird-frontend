@@ -1,18 +1,16 @@
 import { CircularProgress } from '@material-ui/core';
-import useSWR from 'swr';
 import { Layout } from '../components';
 import { Self } from '../interfaces/Dashboard';
-import { fetcher } from '../src/fetcher';
 import { useRouter } from 'next/router';
 import { helperStyles } from '../src/styles/helper.styles';
+import { useProtectedSWR } from '../src/hooks/useProtectedSWR';
+import { api } from '../src/api';
 
 export default function Dashboard() {
-	const self = useSWR<Self>('/api/accounts/self', fetcher);
+	const { error, data } = useProtectedSWR<Self>('accounts/self');
+	const router = useRouter();
 
-	if (self.error) {
-		const router = useRouter();
-		router.push('/api/auth');
-	}
+	if (error) router.push(api.url('auth'));
 
 	return (
 		<Layout
@@ -22,7 +20,7 @@ export default function Dashboard() {
 			keywords={['Librebird', 'open-source', 'e-mail', 'email', 'electronic mail', 'secure mail', 'private mail', 'email management']}
 			nav
 		>
-			{!self.data && <div css={helperStyles.centre}><CircularProgress size={100} /></div>}
+			{!data && <div css={helperStyles.centre}><CircularProgress size={100} /></div>}
 		</Layout>
 	);
 }

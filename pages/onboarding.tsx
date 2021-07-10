@@ -23,11 +23,10 @@ export default function Onboarding(
 
 	const onSubmit = useCallback((e: FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
-		api.post('api/auth/register', {
-			username,
-			pin,
-		})
-			.then(() => {
+		api.post('auth/register', { username, pin })
+			.then((res) => {
+				localStorage.setItem('authorization', res.headers.get('authorization'));
+
 				router.push('/dashboard');
 			});
 	}, [username, pin, router]);
@@ -98,9 +97,10 @@ export const getServerSideProps: GetServerSideProps<{
 }> = async ({ req }) => {
 	try {
 		const data = await api.get('auth/onboarding', { cookies: req.headers.cookie });
-		if (!data) return { redirect: { destination: '/', permanent: false } };
 
-		const { username, discriminator, email, avatarUrl } = data;
+		if (!data.body) return { redirect: { destination: '/', permanent: false } };
+
+		const { username, discriminator, email, avatarUrl } = data.body;
 
 		return {
 			props: {
@@ -111,6 +111,6 @@ export const getServerSideProps: GetServerSideProps<{
 			},
 		};
 	} catch {
-		return { redirect: { destination: '/dashboard', permanent: false } };
+		return { redirect: { destination: '/login', permanent: false } };
 	}
 };
