@@ -34,7 +34,7 @@ export default function Onboarding(
 	return (
 		<Layout
 			title="Onboarding"
-			description="Manage and overview your account, domains, mailboxes using the dashboard."
+			description="Create a new Librebird account."
 			author="Hiroyuki <weeb_hiroyuki@outlook.com>"
 			keywords={['Librebird', 'open-source', 'e-mail', 'email', 'electronic mail', 'secure mail', 'private mail', 'email management']}
 		>

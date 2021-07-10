@@ -14,13 +14,12 @@ interface LayoutProps {
 	image?: string;
 	nav?: boolean;
 	footer?: boolean;
-	container?: boolean;
-	parent?: JSX.Element;
+	fullHeight?: boolean;
 }
 
 export default function Layout(props: LayoutProps) {
 	return (
-		<div css={props.footer && layoutStyles.layout}>
+		<div css={(props.footer || props.fullHeight) && layoutStyles.layout}>
 			<Head>
 				<title>{props.title}</title>
 				<meta name="og:site_name" content="Librebird" />
@@ -32,15 +31,11 @@ export default function Layout(props: LayoutProps) {
 				<meta name="robots" content="index, follow" />
 				<meta name="author" content={props.author} />
 				<meta name="keywords" content={props.keywords.join(', ')} />
-				<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-				<link
-					href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
-					rel="stylesheet" />
 				{props.image && <meta name="og:image" content={props.image} />}
 			</Head>
 
 			{props.nav && <Navbar />}
-			{props.container ? <Container>{props.children}</Container> : props.children}
+			{props.children}
 			{props.footer && <Footer />}
 		</div>
 	);

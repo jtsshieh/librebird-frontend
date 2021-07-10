@@ -11,7 +11,7 @@ import { useCallback } from 'react';
 export default function Home() {
 	return (
 		<Layout
-			title="Librebird"
+			title="Home"
 			description="Librebird is a granularly configurable and powerful on-premise email management and administration solution."
 			author="Hiroyuki <weeb_hiroyuki@outlook.com>"
 			keywords={['Librebird', 'open-source', 'e-mail', 'email', 'electronic mail', 'secure mail', 'private mail', 'email management']}

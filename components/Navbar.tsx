@@ -8,7 +8,11 @@ export default function Navbar() {
 			<Toolbar>
 				<div css={navbarStyles.bannerBox}>
 					<Link href="/">
-						<img src="/banner.png" css={navbarStyles.banner} />
+						<a>
+							<img alt="Librebird Banner"
+								src="/banner.png"
+								css={navbarStyles.banner} />
+						</a>
 					</Link>
 				</div>
 			</Toolbar>
