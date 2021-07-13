@@ -3,10 +3,11 @@ import { Button } from '@material-ui/core';
 import { FaDiscord } from 'react-icons/fa';
 import { helperStyles } from '../src/styles/helper.styles';
 import { loginStyles } from '../src/styles/login.styles';
-import { api } from '../src/api';
-import Link from 'next/link';
+import { useLogin } from '../src/hooks/useLogin';
 
 export default function Login() {
+	const { start } = useLogin();
+
 	return <Layout
 		title="Login"
 		description="Login to access your Librebird Dashboard"
@@ -16,11 +17,9 @@ export default function Login() {
 		fullHeight
 	>
 		<div css={[helperStyles.fullHeight, loginStyles.container]}>
-			<Link href={api.url('auth')}>
-				<Button variant="outlined" size="large" startIcon={<FaDiscord />}>
+			<Button variant="outlined" size="large" startIcon={<FaDiscord />} onClick={start}>
 				Login with Discord
-				</Button>
-			</Link>
+			</Button>
 		</div>
 	</Layout>;
 }

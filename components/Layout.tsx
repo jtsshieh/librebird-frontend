@@ -1,7 +1,10 @@
 import Head from 'next/head';
-import { ReactNode } from 'react';
+import { ReactNode, SyntheticEvent, useEffect, useState } from 'react';
 import { Footer, Navbar } from '.';
 import { layoutStyles } from '../src/styles/layout.styles';
+import { useRouter } from 'next/router';
+import { Slide, Snackbar } from '@material-ui/core';
+import { TransitionProps } from '@material-ui/core/transitions';
 
 interface LayoutProps {
 	title: string;
@@ -17,6 +20,16 @@ interface LayoutProps {
 }
 
 export default function Layout(props: LayoutProps) {
+	const router = useRouter();
+	const [open, setOpen] = useState(false);
+	const error = router.query.error;
+
+	const handleClose = () => setOpen(false);
+
+	useEffect(() => {
+		if (error) setOpen(true);
+	}, [error]);
+
 	return (
 		<div css={(props.footer || props.fullHeight) && layoutStyles.layout}>
 			<Head>
@@ -36,6 +49,14 @@ export default function Layout(props: LayoutProps) {
 			{props.nav && <Navbar />}
 			{props.children}
 			{props.footer && <Footer />}
+
+			<Snackbar
+				open={open}
+				autoHideDuration={6000}
+				onClose={handleClose}
+				message={error}
+				TransitionComponent={(transitionProps: TransitionProps) => <Slide {...transitionProps} direction="up"/>}
+			/>
 		</div>
 	);
 }
