@@ -98,7 +98,7 @@ export default function Onboarding(
 
 export const getServerSideProps: GetServerSideProps<User> = async ({ req }) => {
 	try {
-		const body = await api.get<User>('auth/onboarding', { cookies: req.headers.cookie }).body();
+		const body = await api.get<User>('auth/onboarding', { cookies: req.headers.cookie }).body;
 
 		if (!body) return { redirect: { destination: '/', permanent: false } };
 
@@ -112,7 +112,7 @@ export const getServerSideProps: GetServerSideProps<User> = async ({ req }) => {
 				avatarUrl,
 			},
 		};
-	} catch {
+	} catch (err) {
 		return { redirect: { destination: '/login', permanent: false } };
 	}
 };
