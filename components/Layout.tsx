@@ -24,11 +24,15 @@ export default function Layout(props: LayoutProps) {
 	const [open, setOpen] = useState(false);
 	const error = router.query.error;
 
-	const handleClose = () => setOpen(false);
+	const handleClose = () => {
+		setOpen(false);
+		router.replace('/');
+	};
 
 	useEffect(() => {
 		if (error) setOpen(true);
 	}, [error]);
+
 
 	return (
 		<div css={(props.footer || props.fullHeight) && layoutStyles.layout}>

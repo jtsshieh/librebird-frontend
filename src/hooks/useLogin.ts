@@ -21,6 +21,7 @@ interface SuccessPayload {
 export function useLogin() {
 	const [started, setStarted] = useState(false);
 	const start = useCallback(() => setStarted(true), []);
+	const stop = useCallback(() => setStarted(false), []);
 	const router = useRouter();
 
 	useEffect(() => {
@@ -29,6 +30,7 @@ export function useLogin() {
 
 		const pollTimer = setInterval(() => {
 			if (popup.closed) {
+				stop();
 				router.push({
 					pathname: '/',
 					query: { error: 'The popup has been closed without authentication succeeding.' },
@@ -41,22 +43,32 @@ export function useLogin() {
 			if (typeof event.data !== 'object') return;
 			if (event.data.source !== 'librebird') return;
 
-			if (!('type' in event.data.payload) ) return router.push('/');
-
 			const payload: LoginPayload = event.data.payload;
-			if (payload.type === 'error') {
-				return router.push({
+
+			stop();
+			if (!('type' in payload) ) {
+				router.push({
+					pathname: '/',
+					query: { error: 'An unknown error has occurred. Please try again.' },
+				}, '/');
+			} else if (payload.type === 'error') {
+				router.push({
 					pathname: '/',
 					query: { error: payload.details },
 				}, '/');
-			}
-			if (payload.type === 'onboarding') {
-				return router.push({
+			} else if (payload.type === 'onboarding') {
+				router.push({
 					pathname: '/onboarding',
 					query: { access_token: payload.accessToken },
 				}, '/onboarding');
+			} else if (payload.type === 'success') {
+				router.push('/dashboard');
+			} else {
+				router.push({
+					pathname: '/',
+					query: { error: 'An unknown error has occurred. Please try again.' },
+				}, '/');
 			}
-			if (payload.type === 'success') return router.push('/dashboard');
 		};
 
 		window.addEventListener('message', messageListener, false);

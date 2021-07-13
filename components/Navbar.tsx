@@ -1,8 +1,11 @@
-import { AppBar, Toolbar } from '@material-ui/core';
+import { AppBar, Button, Toolbar } from '@material-ui/core';
 import Link from 'next/link';
 import { navbarStyles } from '../src/styles/navbar.styles';
+import { useLogin } from '../src/hooks/useLogin';
 
 export default function Navbar() {
+	const { start } = useLogin();
+
 	return (
 		<AppBar position="static" color="secondary" css={navbarStyles.root}>
 			<Toolbar>
@@ -15,6 +18,8 @@ export default function Navbar() {
 						</a>
 					</Link>
 				</div>
+
+				<Button onClick={start} variant="contained">Login</Button>
 			</Toolbar>
 		</AppBar>
 	);
