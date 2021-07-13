@@ -64,19 +64,15 @@ export const api = {
 	},
 };
 
-function createFetcher<Body>(fetcher: () => Promise<FetchResponse<Body>>) {
-	return {
-		async then(cb: (response: FetchResponse<Body>) => any) {
-			return cb(await fetcher());
+type Fetcher = Promise<FetchResponse<Body>> & {
+	[Key in keyof FetchResponse<Body>]: () => Promise<FetchResponse<Body>[Key]>
+};
+
+function createFetcher<Body>(fetcher: () => Promise<FetchResponse<Body>>): Fetcher {
+	return new Proxy({}, {
+		get(target, prop: keyof FetchResponse<Body> | 'then') {
+			if (prop === 'then') return Promise.resolve(fetcher);
+			return fetcher().then((res) => res[prop]);
 		},
-		body() {
-			return fetcher().then((res) => res.body);
-		},
-		headers() {
-			return fetcher().then((res) => res.headers);
-		},
-		status() {
-			return fetcher().then((res) => res.status);
-		},
-	};
+	}) as Fetcher;
 }
