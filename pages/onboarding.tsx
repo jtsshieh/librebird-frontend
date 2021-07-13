@@ -20,9 +20,7 @@ interface User {
 	avatarUrl: string;
 }
 
-export default function Onboarding(
-	data: InferGetServerSidePropsType<typeof getServerSideProps>,
-) {
+export default function Onboarding(data: InferGetServerSidePropsType<typeof getServerSideProps>) {
 	const router = useRouter();
 	const [username, setUsername] = useState('');
 	const [pin, setPin] = useState('');
@@ -31,11 +29,7 @@ export default function Onboarding(
 	const onSubmit = useCallback((e: FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
 		api.post('auth/register', { username, pin })
-			.then((res) => {
-				localStorage.setItem('authorization', res.headers.get('authorization'));
-
-				router.push('/dashboard');
-			});
+			.then(() => router.push('/dashboard'));
 	}, [username, pin, router]);
 
 	return (
@@ -56,7 +50,7 @@ export default function Onboarding(
 						</div>
 					</div>
 					<Typography css={styles.blurb}>
-					Choose a short, but memorable username along with a PIN code that you can use for administrative action on your account.
+						Choose a short, but memorable username along with a PIN code that you can use for administrative action on your account.
 					</Typography>
 					<form onSubmit={onSubmit} css={styles.form.container}>
 						<div css={styles.form.textFields}>
@@ -96,11 +90,12 @@ export default function Onboarding(
 	);
 }
 
-export const getServerSideProps: GetServerSideProps<User> = async ({ req }) => {
+export const getServerSideProps: GetServerSideProps<User> = async ({ query }) => {
 	try {
-		const body = await api.get<User>('auth/onboarding', { cookies: req.headers.cookie }).body;
+		const accessToken = query.access_token;
+		if (!accessToken) return { redirect: { destination: '/login', permanent: false } };
 
-		if (!body) return { redirect: { destination: '/', permanent: false } };
+		const body = await api.get<User>(`auth/onboarding?access_token=${accessToken}`).body;
 
 		const { username, discriminator, email, avatarUrl } = body;
 
@@ -112,7 +107,7 @@ export const getServerSideProps: GetServerSideProps<User> = async ({ req }) => {
 				avatarUrl,
 			},
 		};
-	} catch (err) {
+	} catch {
 		return { redirect: { destination: '/login', permanent: false } };
 	}
 };
