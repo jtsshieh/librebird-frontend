@@ -13,6 +13,13 @@ import { onboardingStyles as styles } from '../src/styles/onboarding.styles';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { api } from '../src/api';
 
+interface User {
+	username: string;
+	discriminator: number;
+	email: string;
+	avatarUrl: string;
+}
+
 export default function Onboarding(
 	data: InferGetServerSidePropsType<typeof getServerSideProps>,
 ) {
@@ -89,18 +96,13 @@ export default function Onboarding(
 	);
 }
 
-export const getServerSideProps: GetServerSideProps<{
-	username: string;
-	discriminator: number;
-	email: string;
-	avatarUrl: string;
-}> = async ({ req }) => {
+export const getServerSideProps: GetServerSideProps<User> = async ({ req }) => {
 	try {
-		const data = await api.get('auth/onboarding', { cookies: req.headers.cookie });
+		const body = await api.get<User>('auth/onboarding', { cookies: req.headers.cookie }).body();
 
-		if (!data.body) return { redirect: { destination: '/', permanent: false } };
+		if (!body) return { redirect: { destination: '/', permanent: false } };
 
-		const { username, discriminator, email, avatarUrl } = data.body;
+		const { username, discriminator, email, avatarUrl } = body;
 
 		return {
 			props: {

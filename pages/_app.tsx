@@ -16,7 +16,7 @@ export default function App({ Component, pageProps }) {
 	return (
 		<ThemeProvider theme={theme}>
 			<StylesProvider injectFirst>
-				<SWRConfig value={{ fetcher: async (url) => (await api.get(url)).body }}>
+				<SWRConfig value={{ fetcher: (url) => api.get(url).body() }}>
 					<CssBaseline />
 					<Global styles={formStyles} />
 					<Component {...pageProps} />

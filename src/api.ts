@@ -10,6 +10,12 @@ interface FetchOptions {
 	authorize?: boolean;
 }
 
+interface FetchResponse<Body> {
+	body: Body;
+	headers: Headers;
+	status: number;
+}
+
 export const api = {
 	baseUrl: process.env.NEXT_PUBLIC_API_URL,
 
@@ -17,7 +23,7 @@ export const api = {
 		return `${typeof window === 'undefined' || forceFull ? api.baseUrl : '/api'}/${url}`;
 	},
 
-	async fetch(method: string, url: string, options?: FetchOptions) {
+	async fetch<Body>(method: string, url: string, options?: FetchOptions): Promise<FetchResponse<Body>> {
 		const headers = { 'content-type': 'application/json' };
 		if (options.cookies) Object.assign(headers, { cookie: options.cookies });
 		if (options.authorize) Object.assign(headers, { authorization: localStorage.getItem('authorization') });
@@ -45,15 +51,32 @@ export const api = {
 		};
 	},
 
-	get(url: string, options?: Omit<FetchOptions, 'body'>) {
-		return api.fetch('GET', url, options);
+	get<Body>(url: string, options?: Omit<FetchOptions, 'body'>) {
+		return createFetcher<Body>(() => api.fetch('GET', url, options));
 	},
 
-	post(url: string, body?: Record<string, unknown>) {
-		return api.fetch('POST', url, { body });
+	post<Body>(url: string, body?: Record<string, unknown>) {
+		return createFetcher<Body>(() => api.fetch('POST', url, { body }));
 	},
 
-	delete(url: string) {
-		return api.fetch('DELETE', url);
+	delete<Body>(url: string) {
+		return createFetcher<Body>(() => api.fetch('DELETE', url));
 	},
 };
+
+function createFetcher<Body>(fetcher: () => Promise<FetchResponse<Body>>) {
+	return {
+		async then(cb: (response: FetchResponse<Body>) => any) {
+			return cb(await fetcher());
+		},
+		body() {
+			return fetcher().then((res) => res.body);
+		},
+		headers() {
+			return fetcher().then((res) => res.headers);
+		},
+		status() {
+			return fetcher().then((res) => res.status);
+		},
+	};
+}
