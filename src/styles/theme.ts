@@ -1,7 +1,7 @@
-import { createMuiTheme } from '@material-ui/core/styles';
+import { createTheme } from '@material-ui/core/styles';
 import { grey } from '@material-ui/core/colors';
 
-export const theme = createMuiTheme({
+export const theme = createTheme({
 	shape: { borderRadius: 7.5 },
 	palette: {
 		type: 'dark',
