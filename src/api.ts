@@ -52,15 +52,15 @@ export const api = {
 	},
 
 	get<Body>(url: string, options?: Omit<FetchOptions, 'body'>) {
-		return createFetcher<Body>(() => api.fetch('GET', url, options));
+		return createFetcher<Body>(api.fetch('GET', url, options));
 	},
 
 	post<Body>(url: string, body?: Record<string, unknown>) {
-		return createFetcher<Body>(() => api.fetch('POST', url, { body }));
+		return createFetcher<Body>(api.fetch('POST', url, { body }));
 	},
 
 	delete<Body>(url: string) {
-		return createFetcher<Body>(() => api.fetch('DELETE', url));
+		return createFetcher<Body>(api.fetch('DELETE', url));
 	},
 };
 
@@ -68,8 +68,8 @@ type Fetcher<Body> = Promise<FetchResponse<Body>> & {
 	[Key in keyof FetchResponse<Body>]: Promise<FetchResponse<Body>[Key]>
 };
 
-function createFetcher<Body>(fetcher: () => Promise<FetchResponse<Body>>): Fetcher<Body> {
-	return new Proxy(fetcher(), {
+function createFetcher<Body>(response: Promise<FetchResponse<Body>>): Fetcher<Body> {
+	return new Proxy(response, {
 		get(target, prop: keyof FetchResponse<Body>) {
 			if (prop in target) return target[prop];
 			return target.then((res) => res[prop]);
