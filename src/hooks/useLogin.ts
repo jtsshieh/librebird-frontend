@@ -28,7 +28,12 @@ export function useLogin() {
 		const popup = window.open(api.url('auth'), '_blank', 'width=500,height=750');
 
 		const pollTimer = setInterval(() => {
-			if (popup.closed) router.push(`/?error=${encodeURIComponent('The popup has been closed without authentication.')}`, '/');
+			if (popup.closed) {
+				router.push({
+					pathname: '/',
+					query: { error: 'The popup has been closed without authentication succeeding.' },
+				}, '/');
+			}
 		}, 10);
 
 		const messageListener = (event: MessageEvent) => {
@@ -39,8 +44,18 @@ export function useLogin() {
 			if (!('type' in event.data.payload) ) return router.push('/');
 
 			const payload: LoginPayload = event.data.payload;
-			if (payload.type === 'error') return router.push(`/?error=${payload.details}`, '/');
-			if (payload.type === 'onboarding') return router.push(`/onboarding/?access_token=${payload.accessToken}`, '/onboarding');
+			if (payload.type === 'error') {
+				return router.push({
+					pathname: '/',
+					query: { error: payload.details },
+				}, '/');
+			}
+			if (payload.type === 'onboarding') {
+				return router.push({
+					pathname: '/onboarding',
+					query: { access_token: payload.accessToken },
+				}, '/onboarding');
+			}
 			if (payload.type === 'success') return router.push('/dashboard');
 		};
 
