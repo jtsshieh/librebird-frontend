@@ -4,8 +4,8 @@ import { Button, Container, Paper, Typography } from '@material-ui/core';
 import { FaFolderOpen, FaGavel, FaLock, FaKey } from 'react-icons/fa';
 import { MdSettings } from 'react-icons/md';
 import { IoMdSpeedometer } from 'react-icons/io';
-import { homeStyles } from '../src/styles/home.styles';
-import { helperStyles } from '../src/styles/helper.styles';
+import { homeStyles } from '../styles/home.styles';
+import { helperStyles } from '../styles/helper.styles';
 import { useCallback } from 'react';
 
 export default function Home() {

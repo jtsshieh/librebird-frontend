@@ -1,7 +1,7 @@
 import Head from 'next/head';
 import { ReactNode, SyntheticEvent, useEffect, useState } from 'react';
-import { Footer, Navbar } from '.';
-import { layoutStyles } from '../src/styles/layout.styles';
+import { Footer, Navbar } from './index';
+import { layoutStyles } from '../styles/layout.styles';
 import { useRouter } from 'next/router';
 import { Slide, Snackbar } from '@material-ui/core';
 import { TransitionProps } from '@material-ui/core/transitions';

@@ -1,4 +1,4 @@
-import { useUser } from '../../src/hooks/useUser';
+import { useUser } from '../../hooks/useUser';
 
 export default function Dashboard() {
 	const { user } = useUser();

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Layout } from '../components';
-import { errorStyles } from '../src/styles/error.styles';
-import { helperStyles } from '../src/styles/helper.styles';
+import { errorStyles } from '../styles/error.styles';
+import { helperStyles } from '../styles/helper.styles';
 
 export default function NotFound() {
 	return (

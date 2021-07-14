@@ -1,8 +1,8 @@
 import { createContext, ReactNode, useCallback, useEffect, useState } from 'react';
 import useSWR from 'swr';
-import { Self } from '../../interfaces/Dashboard';
+import { Self } from '../../../interfaces/Dashboard';
 import { useRouter } from 'next/router';
-import { api } from '../../src/api';
+import { api } from '../../api';
 import { CircularProgress } from '@material-ui/core';
 
 interface DashboardContextData {

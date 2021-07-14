@@ -11,7 +11,7 @@
 		"dev": "next dev",
 		"build": "next build",
 		"start": "next start",
-		"lint": "npx eslint ./src/**/*.ts ./pages/**/*.tsx ./components/**/*.tsx"
+		"lint": "npx eslint ./src/**/*.ts src/pages/**/*.tsx src/components/**/*.tsx"
 	},
 	"dependencies": {
 		"@emotion/react": "^11.4.0",

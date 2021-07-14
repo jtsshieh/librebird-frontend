@@ -9,9 +9,9 @@ import { Layout } from '../components';
 import { useRouter } from 'next/router';
 import { FormEvent, useCallback, useState } from 'react';
 import Link from 'next/link';
-import { onboardingStyles as styles } from '../src/styles/onboarding.styles';
+import { onboardingStyles as styles } from '../styles/onboarding.styles';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
-import { api } from '../src/api';
+import { api } from '../api';
 
 interface User {
 	username: string;

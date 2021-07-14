@@ -1,9 +1,9 @@
 import { Layout } from '../components';
 import { Button } from '@material-ui/core';
 import { FaDiscord } from 'react-icons/fa';
-import { helperStyles } from '../src/styles/helper.styles';
-import { loginStyles } from '../src/styles/login.styles';
-import { useLogin } from '../src/hooks/useLogin';
+import { helperStyles } from '../styles/helper.styles';
+import { loginStyles } from '../styles/login.styles';
+import { useLogin } from '../hooks/useLogin';
 
 export default function Login() {
 	const { start } = useLogin();

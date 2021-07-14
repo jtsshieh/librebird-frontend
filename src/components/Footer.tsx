@@ -1,8 +1,8 @@
 import { Typography } from '@material-ui/core';
 import Link from 'next/link';
 import { FaDiscord, FaGitlab, FaInfoCircle, FaListUl, FaLock, FaSpaceShuttle } from 'react-icons/fa';
-import { footerStyles } from '../src/styles/footer.styles';
-import { helperStyles } from '../src/styles/helper.styles';
+import { footerStyles } from '../styles/footer.styles';
+import { helperStyles } from '../styles/helper.styles';
 
 export default function Footer() {
 	return (

@@ -1,11 +1,11 @@
-import { theme } from '../src/styles/theme';
+import { theme } from '../styles/theme';
 import { ThemeProvider } from '@material-ui/styles';
 import { CssBaseline, StylesProvider } from '@material-ui/core';
 import { Global } from '@emotion/react';
-import { formStyles } from '../src/styles/form.styles';
+import { formStyles } from '../styles/form.styles';
 import { useEffect } from 'react';
 import { SWRConfig } from 'swr';
-import { api } from '../src/api';
+import { api } from '../api';
 import { useRouter } from 'next/router';
 import { DashboardProvider } from '../components/Dashboard/DashboardProvider';
 
