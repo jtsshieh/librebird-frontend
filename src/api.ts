@@ -7,7 +7,6 @@ export class FetchError extends Error {
 interface FetchOptions {
 	body?: Record<string, unknown>;
 	cookies?: string;
-	authorize?: boolean;
 }
 
 interface FetchResponse<Body> {
@@ -25,8 +24,7 @@ export const api = {
 
 	async fetch<Body>(method: string, url: string, options?: FetchOptions): Promise<FetchResponse<Body>> {
 		const headers = { 'content-type': 'application/json' };
-		if (options.cookies) Object.assign(headers, { cookie: options.cookies });
-		if (options.authorize) Object.assign(headers, { authorization: localStorage.getItem('authorization') });
+		if (options?.cookies) Object.assign(headers, { cookie: options.cookies });
 
 		const response = await fetch(api.url(url), {
 			method,
@@ -71,7 +69,12 @@ type Fetcher<Body> = Promise<FetchResponse<Body>> & {
 function createFetcher<Body>(response: Promise<FetchResponse<Body>>): Fetcher<Body> {
 	return new Proxy(response, {
 		get(target, prop: keyof FetchResponse<Body>) {
-			if (prop in target) return target[prop];
+			console.log(prop);
+			if (prop in target) {
+				console.log(target[prop]);
+				if (typeof target[prop] === 'function') return target[prop].bind(target);
+				return target[prop];
+			}
 			return target.then((res) => res[prop]);
 		},
 	}) as Fetcher<Body>;

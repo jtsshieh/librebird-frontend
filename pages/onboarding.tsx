@@ -28,7 +28,7 @@ export default function Onboarding(data: InferGetServerSidePropsType<typeof getS
 
 	const onSubmit = useCallback((e: FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
-		api.post('auth/register', { username, pin })
+		api.post(`auth/register?access_token=${router.query.access_token}`, { username, pin })
 			.then(() => router.push('/dashboard'));
 	}, [username, pin, router]);
 
@@ -107,7 +107,8 @@ export const getServerSideProps: GetServerSideProps<User> = async ({ query }) =>
 				avatarUrl,
 			},
 		};
-	} catch {
+	} catch (err) {
+		console.log(err);
 		return { redirect: { destination: '/login', permanent: false } };
 	}
 };
