@@ -69,6 +69,8 @@ export function useLogin() {
 					query: { error: 'An unknown error has occurred. Please try again.' },
 				}, '/');
 			}
+
+			popup.close();
 		};
 
 		window.addEventListener('message', messageListener, false);
