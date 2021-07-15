@@ -1,5 +1,5 @@
 import Head from 'next/head';
-import { ReactNode, SyntheticEvent, useEffect, useState } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 import { Footer, Navbar } from './index';
 import { layoutStyles } from '../styles/layout.styles';
 import { useRouter } from 'next/router';
