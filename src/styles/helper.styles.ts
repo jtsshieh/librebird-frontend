@@ -8,4 +8,8 @@ export const helperStyles = {
 	}),
 	fullHeight: css({ flex: 1 }),
 	svgIcon: css({ paddingTop: '0.25rem' }),
+	svgDrawing: css({
+		width: '100%',
+		height: '375px',
+	}),
 };

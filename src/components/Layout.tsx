@@ -4,14 +4,13 @@ import { Footer, Navbar } from './index';
 import { layoutStyles } from '../styles/layout.styles';
 import { useRouter } from 'next/router';
 import { Slide, Snackbar } from '@material-ui/core';
+import { Alert } from '@material-ui/lab';
 import { TransitionProps } from '@material-ui/core/transitions';
 
 interface LayoutProps {
 	title: string;
-	author: string;
 	children: ReactNode;
 	description: string;
-	keywords: string[];
 	theme?: string;
 	image?: string;
 	nav?: boolean;
@@ -22,7 +21,7 @@ interface LayoutProps {
 export default function Layout(props: LayoutProps) {
 	const router = useRouter();
 	const [open, setOpen] = useState(false);
-	const error = router.query.error;
+	const { error } = router.query;
 
 	const handleClose = () => {
 		setOpen(false);
@@ -43,10 +42,9 @@ export default function Layout(props: LayoutProps) {
 				<meta name="description" content={props.description} />
 				<meta name="og:description" content={props.description} />
 				<meta name="theme-color" content={props.theme || '#6e9cff'} />
-				<link rel="shortcut icon" href="https://static.rubellite.ml/librebird.png" type="image/x-icon" />
+				<link rel="shortcut icon" href="https://static.teamrubellite.org/librebird.png" type="image/x-icon" />
 				<meta name="robots" content="index, follow" />
-				<meta name="author" content={props.author} />
-				<meta name="keywords" content={props.keywords.join(', ')} />
+				<meta name="keywords" content={['Librebird', 'open-source', 'e-mail', 'email', 'electronic mail', 'secure mail', 'private mail', 'email management'].join(', ')} />
 				{props.image && <meta name="og:image" content={props.image} />}
 			</Head>
 
@@ -55,12 +53,14 @@ export default function Layout(props: LayoutProps) {
 			{props.footer && <Footer />}
 
 			<Snackbar
+				anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
 				open={open}
 				autoHideDuration={6000}
 				onClose={handleClose}
-				message={error}
 				TransitionComponent={(transitionProps: TransitionProps) => <Slide {...transitionProps} direction="up"/>}
-			/>
+			>
+				<Alert severity="error">{error}</Alert>
+			</Snackbar>
 		</div>
 	);
 }

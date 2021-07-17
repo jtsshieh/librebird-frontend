@@ -26,18 +26,16 @@ export default function Onboarding(data: InferGetServerSidePropsType<typeof getS
 	const [pin, setPin] = useState('');
 	const [agreed, setAgreed] = useState(false);
 
-	const onSubmit = useCallback((e: FormEvent<HTMLFormElement>) => {
-		e.preventDefault();
-		api.post(`auth/register?access_token=${router.query.access_token}`, { username, pin })
-			.then(() => router.push('/dashboard'));
+	const onSubmit = useCallback(async (ev: FormEvent) => {
+		ev.preventDefault();
+		await api.post(`auth/register?access_token=${router.query.access_token}`, { username, pin });
+		router.push('/dashboard');
 	}, [username, pin, router]);
 
 	return (
 		<Layout
 			title="Onboarding"
 			description="Create a new Librebird account."
-			author="Hiroyuki <weeb_hiroyuki@outlook.com>"
-			keywords={['Librebird', 'open-source', 'e-mail', 'email', 'electronic mail', 'secure mail', 'private mail', 'email management']}
 		>
 			<div css={styles.container}>
 				<Paper css={styles.card}>
@@ -107,8 +105,8 @@ export const getServerSideProps: GetServerSideProps<User> = async ({ query }) =>
 				avatarUrl,
 			},
 		};
-	} catch (err) {
-		console.log(err);
+	} catch (error) {
+		console.log(error);
 		return { redirect: { destination: '/login', permanent: false } };
 	}
 };

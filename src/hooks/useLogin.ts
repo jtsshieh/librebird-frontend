@@ -2,22 +2,6 @@ import { useCallback, useEffect, useState } from 'react';
 import { api } from '../api';
 import { useRouter } from 'next/router';
 
-type LoginPayload = ErrorPayload | OnboardingPayload | SuccessPayload;
-
-interface ErrorPayload {
-	type: 'error';
-	details: string;
-}
-
-interface OnboardingPayload {
-	type: 'onboarding';
-	accessToken: string;
-}
-
-interface SuccessPayload {
-	type: 'success';
-}
-
 export function useLogin() {
 	const [started, setStarted] = useState(false);
 	const start = useCallback(() => setStarted(true), []);
@@ -28,48 +12,27 @@ export function useLogin() {
 		if (!started) return;
 		const popup = window.open(api.url('auth'), '_blank', 'width=500,height=750');
 
-		const pollTimer = setInterval(() => {
-			if (popup.closed) {
-				stop();
-				router.push({
-					pathname: '/',
-					query: { error: 'The popup has been closed without authentication succeeding.' },
-				}, '/');
-			}
-		}, 10);
+		popup.onclose = () => {
+			stop();
+			router.push({
+				pathname: '/',
+				query: { error: 'The popup window unexpectedly closed.' },
+			}, '/');
+		};
 
 		const messageListener = (event: MessageEvent) => {
-			if (event.origin !== process.env.NEXT_PUBLIC_API_URL) return;
-			if (typeof event.data !== 'object') return;
-			if (event.data.source !== 'librebird') return;
-
-			const payload: LoginPayload = event.data.payload;
-
+			if (event.origin !== window.location.origin) return;
 			stop();
-			if (!('type' in payload) ) {
-				router.push({
-					pathname: '/',
-					query: { error: 'An unknown error has occurred. Please try again.' },
-				}, '/');
-			} else if (payload.type === 'error') {
-				router.push({
-					pathname: '/',
-					query: { error: payload.details },
-				}, '/');
-			} else if (payload.type === 'onboarding') {
-				router.push({
-					pathname: '/onboarding',
-					query: { access_token: payload.accessToken },
-				}, '/onboarding');
-			} else if (payload.type === 'success') {
-				router.push('/dashboard');
-			} else {
-				router.push({
-					pathname: '/',
-					query: { error: 'An unknown error has occurred. Please try again.' },
-				}, '/');
-			}
 
+			const url: string = event.data.url;
+			if (!url) {
+				router.push({
+					pathname: '/',
+					query: { error: 'An unknown error has occurred. Please try again later.' },
+				}, '/');
+			} else {
+				router.push(url);
+			}
 			popup.close();
 		};
 
@@ -77,10 +40,8 @@ export function useLogin() {
 
 		return () => {
 			window.removeEventListener('message', messageListener);
-			clearInterval(pollTimer);
 		};
 	}, [started]);
-
 
 	return { start };
 }
