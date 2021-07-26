@@ -54,9 +54,9 @@ export default function Redirecting() {
 			footer
 		>
 			<div css={[helperStyles.centre, helperStyles.fullHeight]}>
-				<Typography variant={'h1'}>Shifting gears</Typography>
+				<Typography variant="h1">Shifting gears</Typography>
 				<p>Buckle up and sit tight! You're being teleported to secret chambers guarded by maleficent hydras and magical wizards by mysterious space ninja drifting in the shadows.</p>
-				<img alt={'Unlock'} src="/svg/unlock.svg" css={helperStyles.svgDrawing} />
+				<img alt="Unlock" src="/svg/unlock.svg" css={helperStyles.svgDrawing} />
 			</div>
 		</Layout>
 	);
