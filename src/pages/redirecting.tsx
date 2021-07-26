@@ -16,11 +16,11 @@
  * with Librebird.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { Layout } from '../components';
 import { helperStyles } from '../styles/helper.styles';
 import { Typography } from '@material-ui/core';
 import { useRouter } from 'next/router';
 import { useEffect } from 'react';
+import Layout from '../components/Layout';
 
 export default function Redirecting() {
 	const router = useRouter();

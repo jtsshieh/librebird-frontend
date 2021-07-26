@@ -43,18 +43,16 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
 
 	useEffect(() => {
 		if (error) router.replace('/login');
-	}, [user, error]);
+	}, [error]);
 
 	useEffect(() => {
-		if (!user) return;
-
-		if (!socket) setSocket(io(`${process.env.NEXT_PUBLIC_GATEWAY_URL}/user`, { transports: ['websocket'] }));
+		if (user && !socket) setSocket(io(`${process.env.NEXT_PUBLIC_GATEWAY_URL}/user`, { transports: ['websocket'] }));
 	}, [user]);
 
 	if (!user || !socket) return <CircularProgress />;
 
 	return (
-		<DashboardContext.Provider value={{ user, logout, userSocket: socket }} >
+		<DashboardContext.Provider value={{ user, logout, userSocket: socket }}>
 			{children}
 		</DashboardContext.Provider>
 	);

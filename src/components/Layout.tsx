@@ -18,12 +18,13 @@
 
 import Head from 'next/head';
 import { ReactNode, useEffect, useState } from 'react';
-import { Footer, Navbar } from './index';
 import { layoutStyles } from '../styles/layout.styles';
 import { useRouter } from 'next/router';
 import { Slide, Snackbar } from '@material-ui/core';
 import { Alert } from '@material-ui/lab';
 import { TransitionProps } from '@material-ui/core/transitions';
+import Navbar from './Navbar';
+import Footer from './Footer';
 
 interface LayoutProps {
 	title: string;

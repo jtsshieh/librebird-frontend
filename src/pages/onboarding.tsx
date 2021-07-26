@@ -23,13 +23,13 @@ import {
 	Paper,
 	TextField, Typography,
 } from '@material-ui/core';
-import { Layout } from '../components';
 import { useRouter } from 'next/router';
 import { FormEvent, useCallback, useState } from 'react';
 import Link from 'next/link';
 import { onboardingStyles as styles } from '../styles/onboarding.styles';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { api } from '../api';
+import Layout from '../components/Layout';
 
 interface User {
 	username: string;

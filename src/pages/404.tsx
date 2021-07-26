@@ -17,10 +17,10 @@
  */
 
 import Link from 'next/link';
-import { Layout } from '../components';
 import { errorStyles } from '../styles/error.styles';
 import { helperStyles } from '../styles/helper.styles';
 import { Typography } from '@material-ui/core';
+import Layout from '../components/Layout';
 
 export default function NotFound() {
 	return (

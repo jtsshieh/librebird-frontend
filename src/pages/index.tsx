@@ -17,7 +17,6 @@
  */
 
 import Link from 'next/link';
-import { Layout } from '../components';
 import { Button, Container, Paper, Typography } from '@material-ui/core';
 import { FaFolderOpen, FaGavel, FaLock, FaKey } from 'react-icons/fa';
 import { MdSettings } from 'react-icons/md';
@@ -25,6 +24,7 @@ import { IoMdSpeedometer } from 'react-icons/io';
 import { homeStyles } from '../styles/home.styles';
 import { helperStyles } from '../styles/helper.styles';
 import { useCallback } from 'react';
+import Layout from '../components/Layout';
 
 export default function Home() {
 	return (
