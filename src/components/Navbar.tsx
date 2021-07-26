@@ -22,7 +22,7 @@ import { navbarStyles } from '../styles/navbar.styles';
 import { useLogin } from '../hooks/useLogin';
 
 export default function Navbar() {
-	const { start } = useLogin();
+	const { login } = useLogin();
 
 	return (
 		<AppBar position="static" color="secondary" css={navbarStyles.root}>
@@ -37,7 +37,7 @@ export default function Navbar() {
 					</Link>
 				</div>
 
-				<Button onClick={start} variant="contained">Login</Button>
+				<Button onClick={login} variant="contained">Login</Button>
 			</Toolbar>
 		</AppBar>
 	);

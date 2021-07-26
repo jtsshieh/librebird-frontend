@@ -17,49 +17,70 @@
  */
 
 import { useCallback, useEffect, useState } from 'react';
-import { api } from '../api';
 import { useRouter } from 'next/router';
+import { api } from '../api';
 
 export function useLogin() {
 	const [started, setStarted] = useState(false);
-	const start = useCallback(() => setStarted(true), []);
-	const stop = useCallback(() => setStarted(false), []);
+	const login = useCallback(() => setStarted(true), []);
 	const router = useRouter();
 
-	useEffect(() => {
+	useEffect( () => {
 		if (!started) return;
+
 		const popup = window.open(api.url('auth'), '_blank', 'width=500,height=750');
+		if (!popup) {
+			router.push(api.url('auth'));
+			return;
+		}
 
-		popup.onclose = () => {
-			stop();
-			router.push({
-				pathname: '/',
-				query: { error: 'The popup window unexpectedly closed.' },
-			}, '/');
-		};
+		let action;
 
-		const messageListener = (event: MessageEvent) => {
-			if (event.origin !== window.location.origin) return;
-			stop();
+		const poll = setInterval(() => {
+			if (!popup.closed) return;
+			cleanup();
 
-			const url: string = event.data.url;
-			if (!url) {
+			if (!action) {
 				router.push({
+					pathname: '/',
+					query: { error: 'The popup window unexpectedly closed.' },
+				}, '/');
+			} else {
+				action();
+			}
+
+			setStarted(false);
+		}, 500);
+
+		function messageListener(event: MessageEvent) {
+			if (
+				event.origin !== process.env.NEXT_PUBLIC_API_URL
+				|| typeof event.data !== 'object'
+				|| !event.data.target
+				|| event.data.target !== 'librebird'
+			) return;
+
+			if (!event.data.url) {
+				action = () => router.push({
 					pathname: '/',
 					query: { error: 'An unknown error has occurred. Please try again later.' },
 				}, '/');
 			} else {
-				router.push(url);
+				action = () => router.push(event.data.url);
 			}
+
 			popup.close();
-		};
+		}
 
-		window.addEventListener('message', messageListener, false);
-
-		return () => {
+		function cleanup() {
 			window.removeEventListener('message', messageListener);
-		};
+			clearInterval(poll);
+		}
+
+		window.addEventListener('message', messageListener);
+
+		return cleanup;
 	}, [started]);
 
-	return { start };
+	return { login };
 }
